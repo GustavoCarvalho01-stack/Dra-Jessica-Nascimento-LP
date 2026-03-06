@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jessica Nascimento Advocacia</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        petrol: '#0A2647',
+                        'petrol-light': '#144272',
+                        gold: '#C5A059',
+                        olive: '#5A5A40',
+                        paper: '#FDFDFD',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 py-6">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="showView('main-view')">
+                <i data-lucide="scale" class="w-8 h-8 nav-text"></i>
+                <span class="text-xl font-serif font-bold tracking-tight nav-text">
+                    Jessica Nascimento <span class="font-light italic text-gold">Advocacia</span>
+                </span>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#processo" class="text-sm font-medium hover:text-gold transition-colors nav-text" onclick="showView('main-view')">O Processo</a>
+                <a href="#sobre" class="text-sm font-medium hover:text-gold transition-colors nav-text" onclick="showView('main-view')">Sobre</a>
+                <a href="#servicos" class="text-sm font-medium hover:text-gold transition-colors nav-text" onclick="showView('main-view')">Serviços</a>
+                <a href="https://api.whatsapp.com/send?phone=5521993931759" target="_blank" rel="noopener noreferrer" class="btn-whatsapp py-2 px-6 text-sm">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    Fale Agora
+                </a>
+            </div>
+
+            <button id="mobile-toggle" class="md:hidden nav-text">
+                <i data-lucide="menu" id="menu-icon"></i>
+                <i data-lucide="x" id="close-icon" class="hidden"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="absolute top-full left-0 right-0 bg-white shadow-xl p-6 flex flex-col gap-4 md:hidden">
+            <a href="#processo" class="text-petrol font-medium mobile-link" onclick="showView('main-view'); toggleMenu()">O Processo</a>
+            <a href="#sobre" class="text-petrol font-medium mobile-link" onclick="showView('main-view'); toggleMenu()">Sobre</a>
+            <a href="#servicos" class="text-petrol font-medium mobile-link" onclick="showView('main-view'); toggleMenu()">Serviços</a>
+            <a href="https://api.whatsapp.com/send?phone=5521993931759" target="_blank" rel="noopener noreferrer" class="btn-whatsapp w-full">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                WhatsApp
+            </a>
+        </div>
+    </nav>
+
+    <!-- MAIN VIEW -->
+    <div id="main-view">
+        <!-- Hero -->
+        <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop" alt="Modern Architecture" class="w-full h-full object-cover" crossorigin="anonymous" />
+                <div class="absolute inset-0 bg-petrol/85 mix-blend-multiply"></div>
+                <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-paper"></div>
+            </div>
+
+            <div class="max-w-4xl mx-auto px-6 relative z-10 text-center">
+                <div class="fade-up">
+                    <h1 class="text-5xl md:text-7xl text-white font-bold leading-[1.1] mb-6">
+                        O seu imóvel merece <span class="italic text-gold">segurança jurídica.</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-white/80 font-light leading-relaxed mb-10 mx-auto max-w-2xl">
+                        Regularize sua propriedade através da Usucapião e garanta a valorização e a tranquilidade que sua família precisa. Atendimento humano, técnico e focado em resultados reais.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="https://api.whatsapp.com/send?phone=5521993931759" target="_blank" rel="noopener noreferrer" class="btn-gold text-lg px-10">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            Consultar Especialista
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process -->
+        <section id="processo" class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-16 fade-up">
+                    <h2 class="text-gold font-bold uppercase tracking-[0.2em] text-sm mb-4">O Caminho para a Propriedade</h2>
+                    <h3 class="text-4xl md:text-5xl font-bold text-petrol mb-6">Regularização em 3 Passos</h3>
+                    <p class="text-petrol/60 max-w-2xl mx-auto text-lg">
+                        Descomplicamos o jurídico para que você entenda exatamente como transformaremos sua situação atual em um patrimônio seguro.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="fade-up p-8 md:p-10 rounded-3xl bg-paper border border-petrol/5 relative overflow-hidden group flex flex-col items-center text-center md:items-start md:text-left transition-transform hover:-translate-y-2">
+                        <div class="text-5xl md:text-6xl font-serif font-bold text-petrol/5 group-hover:text-gold/20 transition-colors mb-6 md:mb-0 md:absolute md:top-0 md:right-0 md:p-8">01</div>
+                        <div class="flex flex-row items-center justify-center gap-3 mb-4 md:flex-col md:items-start md:gap-8 md:mb-8">
+                            <div class="w-10 h-10 md:w-16 md:h-16 rounded-xl md:rounded-2xl bg-petrol/5 flex items-center justify-center text-petrol group-hover:bg-gold group-hover:text-white transition-all duration-300 shrink-0">
+                                <i data-lucide="file-text" class="w-5 h-5 md:w-8 md:h-8"></i>
+                            </div>
+                            <h4 class="text-2xl md:text-3xl font-bold text-petrol text-center md:text-left">Análise Documental</h4>
+                        </div>
+                        <p class="text-petrol/70 leading-relaxed text-sm md:text-base">
+                            Avaliamos toda a documentação e o histórico da posse para identificar a melhor estratégia de regularização.
+                        </p>
+                    </div>
+                    <div class="fade-up p-8 md:p-10 rounded-3xl bg-paper border border-petrol/5 relative overflow-hidden group flex flex-col items-center text-center md:items-start md:text-left transition-transform hover:-translate-y-2" style="transition-delay: 100ms;">
+                        <div class="text-5xl md:text-6xl font-serif font-bold text-petrol/5 group-hover:text-gold/20 transition-colors mb-6 md:mb-0 md:absolute md:top-0 md:right-0 md:p-8">02</div>
+                        <div class="flex flex-row items-center justify-center gap-3 mb-4 md:flex-col md:items-start md:gap-8 md:mb-8">
+                            <div class="w-10 h-10 md:w-16 md:h-16 rounded-xl md:rounded-2xl bg-petrol/5 flex items-center justify-center text-petrol group-hover:bg-gold group-hover:text-white transition-all duration-300 shrink-0">
+                                <i data-lucide="home" class="w-5 h-5 md:w-8 md:h-8"></i>
+                            </div>
+                            <h4 class="text-2xl md:text-3xl font-bold text-petrol text-center md:text-left">Protocolo Estratégico</h4>
+                        </div>
+                        <p class="text-petrol/70 leading-relaxed text-sm md:text-base">
+                            Iniciamos o processo judicial ou extrajudicial com foco em agilidade e segurança jurídica total.
+                        </p>
+                    </div>
+                    <div class="fade-up p-8 md:p-10 rounded-3xl bg-paper border border-petrol/5 relative overflow-hidden group flex flex-col items-center text-center md:items-start md:text-left transition-transform hover:-translate-y-2" style="transition-delay: 200ms;">
+                        <div class="text-5xl md:text-6xl font-serif font-bold text-petrol/5 group-hover:text-gold/20 transition-colors mb-6 md:mb-0 md:absolute md:top-0 md:right-0 md:p-8">03</div>
+                        <div class="flex flex-row items-center justify-center gap-3 mb-4 md:flex-col md:items-start md:gap-8 md:mb-8">
+                            <div class="w-10 h-10 md:w-16 md:h-16 rounded-xl md:rounded-2xl bg-petrol/5 flex items-center justify-center text-petrol group-hover:bg-gold group-hover:text-white transition-all duration-300 shrink-0">
+                                <i data-lucide="shield-check" class="w-5 h-5 md:w-8 md:h-8"></i>
+                            </div>
+                            <h4 class="text-2xl md:text-3xl font-bold text-petrol text-center md:text-left">Título de Propriedade</h4>
+                        </div>
+                        <p class="text-petrol/70 leading-relaxed text-sm md:text-base">
+                            Finalizamos com o registro no Cartório de Imóveis, transformando sua posse em propriedade definitiva.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="sobre" class="py-24 bg-paper">
+            <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-[45%_1fr] gap-16 items-center">
+                <div class="relative max-w-md mx-auto lg:max-w-none fade-up">
+                    <div class="rounded-3xl overflow-hidden shadow-2xl aspect-[3/4] md:aspect-[4/5] lg:aspect-auto lg:h-[600px]">
+                        <img src="https://lh3.googleusercontent.com/d/1e1tRNOsv9CMw6FWKEZOGTQKtYVkvVAwA" alt="Dra. Jessica Nascimento" class="w-full h-full object-cover object-top" />
+                    </div>
+                    <div class="absolute -bottom-8 -right-8 p-8 bg-white rounded-2xl shadow-xl border border-petrol/5 hidden md:block">
+                        <p class="text-gold font-serif italic text-2xl mb-1">"Compromisso com o seu patrimônio."</p>
+                        <p class="text-petrol/60 text-sm font-medium">— Dra. Jessica Nascimento</p>
+                    </div>
+                </div>
+
+                <div class="text-center lg:text-left fade-up">
+                    <h2 class="text-gold font-bold uppercase tracking-[0.2em] text-sm mb-4">A Especialista</h2>
+                    <h3 class="text-4xl md:text-5xl font-bold text-petrol mb-8">Dra. Jessica Nascimento</h3>
+                    <div class="space-y-6 text-petrol/80 text-lg leading-relaxed">
+                        <p>
+                            Com mais de 10 anos de atuação no Direito Imobiliário, desenvolvi uma prática sólida e estratégica na solução de demandas relacionadas a imóveis, com foco especial em usucapião e regularização imobiliária.
+                        </p>
+                        <p>
+                            Sou pós-graduada em Direito Imobiliário e Notarial e concentro grande parte da minha atuação profissional nesse segmento, oferecendo orientação técnica segura e personalizada para cada caso.
+                        </p>
+                        <p>
+                            Nosso objetivo é proporcionar soluções rápidas, eficazes e juridicamente seguras para conflitos imobiliários, sempre com uma abordagem estratégica e transparente.
+                        </p>
+                        <p>
+                            Questões envolvendo imóveis fazem parte da realidade de milhares de pessoas — e ao longo dos anos já auxiliamos e solucionamos centenas de situações nessa área, garantindo segurança jurídica e tranquilidade aos nossos clientes.
+                        </p>
+                        <ul class="space-y-4 pt-4 text-left inline-block lg:block">
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check-circle-2" class="text-gold w-6 h-6 shrink-0"></i>
+                                <span>Pós-graduada em Direito Imobiliário e Notarial</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check-circle-2" class="text-gold w-6 h-6 shrink-0"></i>
+                                <span>Membro da Comissão de Direito Imobiliário</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check-circle-2" class="text-gold w-6 h-6 shrink-0"></i>
+                                <span>Especialista em Usucapião Extrajudicial</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-10">
+                        <a href="https://api.whatsapp.com/send?phone=5521993931759" target="_blank" rel="noopener noreferrer" class="btn-gold">
+                            Falar diretamente com a Dra. Jessica
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section id="servicos" class="py-24 bg-petrol text-white">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8 text-center md:text-left fade-up">
+                    <div class="max-w-2xl mx-auto md:mx-0">
+                        <h2 class="text-gold font-bold uppercase tracking-[0.2em] text-sm mb-4">Nossas Soluções</h2>
+                        <h3 class="text-4xl md:text-5xl font-bold mb-6">Especialidade em cada detalhe do Direito Imobiliário</h3>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="fade-up p-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors cursor-default text-center md:text-left">
+                        <h4 class="text-xl font-bold mb-3 text-gold">Usucapião Judicial e Extrajudicial</h4>
+                        <p class="text-white/60 leading-relaxed">Regularização da posse através do tempo de ocupação.</p>
+                    </div>
+                    <div class="fade-up p-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors cursor-default text-center md:text-left" style="transition-delay: 100ms;">
+                        <h4 class="text-xl font-bold mb-3 text-gold">Inventários e Partilhas</h4>
+                        <p class="text-white/60 leading-relaxed">Resolução de heranças com foco em imóveis e agilidade.</p>
+                    </div>
+                    <div class="fade-up p-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors cursor-default text-center md:text-left" style="transition-delay: 200ms;">
+                        <h4 class="text-xl font-bold mb-3 text-gold">Contratos Imobiliários</h4>
+                        <p class="text-white/60 leading-relaxed">Elaboração e análise de contratos de compra, venda e locação.</p>
+                    </div>
+                    <div class="fade-up p-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors cursor-default text-center md:text-left" style="transition-delay: 300ms;">
+                        <h4 class="text-xl font-bold mb-3 text-gold">Regularização de Loteamentos</h4>
+                        <p class="text-white/60 leading-relaxed">Soluções para áreas urbanas e rurais sem registro individual.</p>
+                    </div>
+                    <div class="fade-up p-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors cursor-default text-center md:text-left" style="transition-delay: 400ms;">
+                        <h4 class="text-xl font-bold mb-3 text-gold">Assessoria em Leilões</h4>
+                        <p class="text-white/60 leading-relaxed">Segurança total na arrematação de imóveis em leilão.</p>
+                    </div>
+                    <div class="fade-up p-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors cursor-default text-center md:text-left" style="transition-delay: 500ms;">
+                        <h4 class="text-xl font-bold mb-3 text-gold">Distratos Imobiliários</h4>
+                        <p class="text-white/60 leading-relaxed">Recuperação de valores em rescisões de contratos com construtoras.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section class="py-24 bg-paper relative overflow-hidden">
+            <div class="max-w-4xl mx-auto px-6 text-center relative z-10 fade-up">
+                <h3 class="text-4xl md:text-5xl font-bold text-petrol mb-8">
+                    Não deixe a insegurança jurídica ameaçar o seu <span class="italic text-gold">patrimônio.</span>
+                </h3>
+                <p class="text-xl text-petrol/60 mb-12">
+                    Clique no botão abaixo e fale agora mesmo com uma especialista para entender a situação do seu imóvel.
+                </p>
+                <a href="https://api.whatsapp.com/send?phone=5521993931759" target="_blank" rel="noopener noreferrer" class="btn-whatsapp text-lg py-4 px-8 md:text-xl md:py-5 md:px-12">
+                    <span class="text-[24px] md:text-[28px] leading-none flex items-center justify-center">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </span>
+                    Falar com Especialista no WhatsApp
+                </a>
+            </div>
+            
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full opacity-5 pointer-events-none">
+                <i data-lucide="scale" class="w-full h-full text-petrol"></i>
+            </div>
+        </section>
+    </div>
+
+    <!-- PRIVACY VIEW -->
+    <div id="privacy-view" class="view-hidden min-h-screen pt-32 pb-24 px-6 max-w-4xl mx-auto">
+        <div class="prose prose-petrol max-w-none fade-up">
+            <h1 class="text-4xl font-bold mb-8 text-petrol">Política de Privacidade</h1>
+            <div class="space-y-6 text-petrol/80 leading-relaxed">
+                <p>A sua privacidade é importante para nós. É política da Dra. Jessica Nascimento Advocacia respeitar a sua privacidade em relação a qualquer informação sua que possamos coletar no site.</p>
+                
+                <h2 class="text-2xl font-bold mt-8 text-petrol">1. Coleta de Informações</h2>
+                <p>Solicitamos informações pessoais apenas quando realmente precisamos delas para lhe fornecer um serviço. Fazemo-lo por meios justos e legais, com o seu conhecimento e consentimento. Também informamos por que estamos coletando e como será usado.</p>
+
+                <h2 class="text-2xl font-bold mt-8 text-petrol">2. Uso das Informações</h2>
+                <p>Não compartilhamos informações de identificação pessoal publicamente ou com terceiros, exceto quando exigido por lei. As informações coletadas são utilizadas exclusivamente para o contato profissional e prestação dos serviços jurídicos solicitados.</p>
+
+                <h2 class="text-2xl font-bold mt-8 text-petrol">3. Retenção de Dados</h2>
+                <p>Apenas retemos as informações coletadas pelo tempo necessário para fornecer o serviço solicitado. Quando armazenamos dados, os protegemos dentro de meios comercialmente aceitáveis para evitar perdas e roubos, bem como acesso, divulgação, cópia, uso ou modificação não autorizados.</p>
+
+                <h2 class="text-2xl font-bold mt-8 text-petrol">4. Seus Direitos</h2>
+                <p>Você é livre para recusar a nossa solicitação de informações pessoais, entendendo que talvez não possamos fornecer alguns dos serviços desejados. O uso continuado de nosso site será considerado como aceitação de nossas práticas em torno de privacidade e informações pessoais.</p>
+
+                <h2 class="text-2xl font-bold mt-8 text-petrol">5. Contato</h2>
+                <p>Se você tiver alguma dúvida sobre como lidamos com dados do usuário e informações pessoais, entre em contato conosco através do e-mail: jessica.nascimentoadv@gmail.com.</p>
+            </div>
+            <button onclick="showView('main-view')" class="mt-12 inline-flex items-center gap-2 text-gold font-bold hover:underline cursor-pointer">
+                <i data-lucide="arrow-right" class="rotate-180"></i> Voltar para a página inicial
+            </button>
+        </div>
+    </div>
+
+    <!-- TERMS VIEW -->
+    <div id="terms-view" class="view-hidden min-h-screen pt-32 pb-24 px-6 max-w-4xl mx-auto">
+        <div class="prose prose-petrol max-w-none fade-up">
+            <h1 class="text-4xl font-bold mb-8 text-petrol">Termos de Uso</h1>
+            <div class="space-y-6 text-petrol/80 leading-relaxed">
+                <p>Ao acessar o site da Dra. Jessica Nascimento Advocacia, você concorda em cumprir estes termos de serviço, todas as leis e regulamentos aplicáveis e concorda que é responsável pelo cumprimento de todas as leis locais aplicáveis.</p>
+                
+                <h2 class="text-2xl font-bold mt-8 text-petrol">1. Uso de Licença</h2>
+                <p>É concedida permissão para baixar temporariamente uma cópia dos materiais (informações ou software) no site, apenas para visualização transitória pessoal e não comercial. Esta é a concessão de uma licença, não uma transferência de título.</p>
+
+                <h2 class="text-2xl font-bold mt-8 text-petrol">2. Isenção de Responsabilidade</h2>
+                <p>Os materiais no site são fornecidos 'como estão'. A Dra. Jessica Nascimento Advocacia não oferece garantias, expressas ou implícitas, e, por este meio, isenta e nega todas as outras garantias, incluindo, sem limitação, garantias implícitas ou condições de comercialização, adequação a um fim específico ou não violação de propriedade intelectual ou outra violação de direitos.</p>
+
+                <h2 class="text-2xl font-bold mt-8 text-petrol">3. Limitações</h2>
+                <p>Em nenhum caso a Dra. Jessica Nascimento Advocacia ou seus fornecedores serão responsáveis por quaisquer danos (incluindo, sem limitação, danos por perda de dados ou lucro ou devido a interrupção dos negócios) decorrentes do uso ou da incapacidade de usar os materiais no site.</p>
+
+                <h2 class="text-2xl font-bold mt-8 text-petrol">4. Precisão dos Materiais</h2>
+                <p>Os materiais exibidos no site podem incluir erros técnicos, tipográficos ou fotográficos. Não garantimos que qualquer material em seu site seja preciso, completo ou atual. Podemos fazer alterações nos materiais contidos em seu site a qualquer momento, sem aviso prévio.</p>
+
+                <h2 class="text-2xl font-bold mt-8 text-petrol">5. Links</h2>
+                <p>O escritório não analisou todos os sites vinculados ao seu site e não é responsável pelo conteúdo de nenhum site vinculado. A inclusão de qualquer link não implica endosso pelo escritório do site. O uso de qualquer site vinculado é por conta e risco do usuário.</p>
+            </div>
+            <button onclick="showView('main-view')" class="mt-12 inline-flex items-center gap-2 text-gold font-bold hover:underline cursor-pointer">
+                <i data-lucide="arrow-right" class="rotate-180"></i> Voltar para a página inicial
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white pt-24 pb-12 border-t border-petrol/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div class="lg:col-span-2">
+                    <div class="flex items-center gap-2 mb-6">
+                        <i data-lucide="scale" class="w-8 h-8 text-petrol"></i>
+                        <span class="text-2xl font-serif font-bold tracking-tight text-petrol">
+                            Jessica Nascimento <span class="font-light italic text-gold">Advocacia</span>
+                        </span>
+                    </div>
+                    <div class="text-petrol/60 max-w-md mb-8 text-lg space-y-4">
+                        <p>Escritório jurídico com atuação focada em Direito Imobiliário e processos de regularização de bens imóveis, oferecendo suporte estratégico e soluções eficientes para cada caso.</p>
+                        <p>Sob a responsabilidade da Dra. Jessica Nascimento, pós-graduada em Direito Imobiliário e Notarial, o escritório presta assessoria completa na análise, prevenção e resolução de questões imobiliárias, sempre com atendimento personalizado e segurança jurídica.</p>
+                        <p>Atendimento em todo o Brasil, de forma digital e presencial, garantindo praticidade, agilidade e excelência no acompanhamento das demandas.</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <a href="https://api.whatsapp.com/send?phone=5521993931759" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-petrol/5 flex items-center justify-center text-petrol hover:bg-gold hover:text-white transition-all">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                        </a>
+                        <a href="https://www.instagram.com/dra.jessicanascimento?igsh=MTRhbnY4MGdwc3ZjYg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-petrol/5 flex items-center justify-center text-petrol hover:bg-gold hover:text-white transition-all">
+                            <i class="fa-brands fa-instagram text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h5 class="font-bold text-petrol mb-6 uppercase tracking-widest text-sm text-center md:text-left">Links Rápidos</h5>
+                    <ul class="space-y-4 text-petrol/60">
+                        <li><a href="#processo" class="hover:text-gold transition-colors" onclick="showView('main-view')">O Processo</a></li>
+                        <li><a href="#sobre" class="hover:text-gold transition-colors" onclick="showView('main-view')">Sobre a Dra. Jessica Nascimento</a></li>
+                        <li><a href="#servicos" class="hover:text-gold transition-colors" onclick="showView('main-view')">Serviços</a></li>
+                        <li><a href="https://api.whatsapp.com/send?phone=5521993931759" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors">Consultoria Online</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="font-bold text-petrol mb-6 uppercase tracking-widest text-sm text-center md:text-left">Contato</h5>
+                    <ul class="space-y-4 text-petrol/60">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-gold shrink-0"></i>
+                            <span>R. Dr. Borman, 6 - Sala 102 - Centro, Niterói - RJ, 24020-320</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-5 h-5 text-gold shrink-0"></i>
+                            <span>(21) 99393-1759</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="mail" class="w-5 h-5 text-gold shrink-0"></i>
+                            <span>jessica.nascimentoadv@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-12 border-t border-petrol/5 flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-petrol/40">
+                <p>© <span id="current-year"></span> Jessica Nascimento Advocacia. Todos os direitos reservados.</p>
+                <div class="flex gap-8">
+                    <button onclick="showView('privacy-view')" class="hover:text-gold transition-colors cursor-pointer">Privacidade</button>
+                    <button onclick="showView('terms-view')" class="hover:text-gold transition-colors cursor-pointer">Termos de Uso</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -196,14 +196,13 @@ const ProcessSection = () => {
 const AboutSection = () => {
   return (
     <section id="sobre" className="py-24 bg-paper">
-      <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
-        <div className="relative">
-          <div className="rounded-3xl overflow-hidden shadow-2xl">
+      <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-[45%_1fr] gap-16 items-center">
+        <div className="relative max-w-md mx-auto lg:max-w-none">
+          <div className="rounded-3xl overflow-hidden shadow-2xl aspect-[3/4] md:aspect-[4/5] lg:aspect-auto lg:h-[600px]">
             <img 
-              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1976&auto=format&fit=crop" 
-              alt="Dra. Jessica Nascimento em seu escritório" 
-              className="w-full h-[600px] object-cover"
-              referrerPolicy="no-referrer"
+              src="https://lh3.googleusercontent.com/d/1e1tRNOsv9CMw6FWKEZOGTQKtYVkvVAwA" 
+              alt="Dra. Jessica Nascimento" 
+              className="w-full h-full object-cover object-top"
             />
           </div>
           <div className="absolute -bottom-8 -right-8 p-8 bg-white rounded-2xl shadow-xl border border-petrol/5 hidden md:block">
